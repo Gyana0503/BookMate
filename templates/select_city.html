@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Select City{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header bg-info text-white">Select City</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">City</label>
+            <select name="city" class="form-select">
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Chennai">Chennai</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-info">Show Movies</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

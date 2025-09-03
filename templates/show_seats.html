@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seat Availability</title>
+    <!-- Add Bootstrap CSS link -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    {% extends 'base.html' %}
+    {% block title %}Seat Availability{% endblock %}
+    {% block content %}
+    <div class="container mt-5">
+        <h2 class="mb-4">Seats for {{ movie['name'] }}</h2>
+        <form method="post" action="{{ url_for('payment', movie_id=movie_id) }}" id="multiBookForm">
+        <div id="confetti" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;display:none;"></div>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Select</th>
+                    <th>Seat Number</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for seat in seats %}
+                <tr class="seat-row {% if seat['is_booked'] %}table-danger{% else %}table-success{% endif %}" style="transition:background 0.5s;">
+                    <td>
+                        {% if not seat['is_booked'] %}
+                            <input type="checkbox" name="selected_seats" value="{{ seat['id'] }}">
+                        {% else %}
+                            <input type="checkbox" disabled>
+                        {% endif %}
+                    </td>
+                    <td class="seat-cell" style="cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        {{ seat['seat_number'] }}
+                    </td>
+                    <td>{% if seat['is_booked'] %}<span class="badge bg-danger">Booked</span>{% else %}<span class="badge bg-success">Available</span>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit" class="btn btn-success">Book Selected Seats</button>
+        </form>
+        <a href="{{ url_for('show_movies', city=session['city']) }}" class="btn btn-secondary">Back to Movies</a>
+    </div>
+    {% endblock %}
+
+    <!-- Add Bootstrap JS and dependencies -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+    function showConfetti() {
+      setTimeout(function() {
+        var confetti = document.getElementById('confetti');
+        confetti.style.display = 'block';
+        for (let i = 0; i < 100; i++) {
+          let div = document.createElement('div');
+          div.style.position = 'absolute';
+          div.style.width = '8px';
+          div.style.height = '16px';
+          div.style.background = 'hsl(' + Math.random()*360 + ',80%,60%)';
+          div.style.left = Math.random()*window.innerWidth + 'px';
+          div.style.top = Math.random()*window.innerHeight/2 + 'px';
+          div.style.opacity = 0.8;
+          div.style.borderRadius = '2px';
+          div.style.transform = 'rotate(' + Math.random()*360 + 'deg)';
+          confetti.appendChild(div);
+          setTimeout(() => { div.style.top = (parseInt(div.style.top)+Math.random()*200+100)+'px'; div.style.opacity=0; }, 100);
+          setTimeout(() => { confetti.removeChild(div); }, 1200);
+        }
+        setTimeout(function() { confetti.style.display = 'none'; }, 1200);
+      }, 100);
+    }
+    </script>
+</body>
+</html>

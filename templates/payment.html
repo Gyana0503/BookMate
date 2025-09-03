@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+<h2 class="mb-4">Payment for {{ movie['name'] }}</h2>
+<form method="post" action="{{ url_for('ticket', movie_id=movie['id']) }}">
+
+  <input type="hidden" name="selected_seats" value="{{ selected_seats|join(',') }}">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Mobile Number</label>
+    <input type="text" name="mobile" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Payment Method</label>
+    <select name="payment_method" class="form-select" required>
+      <option value="UPI">UPI</option>
+      <option value="Card">Card</option>
+      <option value="Net Banking">Net Banking</option>
+      <option value="Wallet">Wallet</option>
+      <option value="Cash">Cash</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Total Price</label>
+    <input type="text" class="form-control" value="₹{{ total_price }}" readonly>
+  </div>
+  <button type="submit" class="btn btn-success">Pay & Book</button>
+</form>
+<a href="{{ url_for('show_seats', movie_id=movie['id']) }}" class="btn btn-secondary mt-3">Back to Seat Selection</a>
+{% endblock %}
